@@ -1,0 +1,218 @@
+{
+  "updated": "2026-11-28 10:33:22",
+  "routes": [
+    {
+      "courseId": "0001600577",
+      "route": "373系統深夜バス",
+      "destination": "小机駅前経由 中山駅前行",
+      "direction": "up",
+      "stopCount": 22,
+      "stops": [
+        {
+          "name": "横浜駅西口",
+          "latitude": 35.466408,
+          "longitude": 139.621193
+        },
+        {
+          "name": "鶴屋町２丁目",
+          "latitude": 35.469374,
+          "longitude": 139.622049
+        },
+        {
+          "name": "青木橋",
+          "latitude": 35.47168,
+          "longitude": 139.626867
+        },
+        {
+          "name": "反町",
+          "latitude": 35.473114,
+          "longitude": 139.628182
+        },
+        {
+          "name": "二ツ谷町",
+          "latitude": 35.474799,
+          "longitude": 139.629745
+        },
+        {
+          "name": "東神奈川駅西口",
+          "latitude": 35.478885,
+          "longitude": 139.632546
+        },
+        {
+          "name": "神奈川公会堂入口",
+          "latitude": 35.480782,
+          "longitude": 139.631209
+        },
+        {
+          "name": "東白楽",
+          "latitude": 35.483607,
+          "longitude": 139.628674
+        },
+        {
+          "name": "西神奈川２丁目",
+          "latitude": 35.484629,
+          "longitude": 139.627672
+        },
+        {
+          "name": "六角橋",
+          "latitude": 35.485953,
+          "longitude": 139.626387
+        },
+        {
+          "name": "神奈川大学入口",
+          "latitude": 35.486952,
+          "longitude": 139.622669
+        },
+        {
+          "name": "六角橋西町",
+          "latitude": 35.486734,
+          "longitude": 139.619272
+        },
+        {
+          "name": "神大寺",
+          "latitude": 35.486797,
+          "longitude": 139.615395
+        },
+        {
+          "name": "神奈川土木事務所前",
+          "latitude": 35.48747,
+          "longitude": 139.611369
+        },
+        {
+          "name": "日枝橋",
+          "latitude": 35.487676,
+          "longitude": 139.610512
+        },
+        {
+          "name": "片倉町",
+          "latitude": 35.489783,
+          "longitude": 139.607807
+        },
+        {
+          "name": "片倉町駅前",
+          "latitude": 35.490328,
+          "longitude": 139.607155
+        },
+        {
+          "name": "下耕地",
+          "latitude": 35.492097,
+          "longitude": 139.607226
+        },
+        {
+          "name": "片倉下町",
+          "latitude": 35.494395,
+          "longitude": 139.60729
+        },
+        {
+          "name": "ケアプラザ入口",
+          "latitude": 35.495003,
+          "longitude": 139.604956
+        },
+        {
+          "name": "菅田町入口",
+          "latitude": 35.495144,
+          "longitude": 139.602713
+        },
+        {
+          "name": "八反橋",
+          "latitude": 35.493933,
+          "longitude": 139.601131
+        }
+      ]
+    },
+    {
+      "courseId": "0001600251",
+      "route": "373系統深夜バス",
+      "destination": "小机駅前経由 中山駅前行",
+      "direction": "up",
+      "stopCount": 17,
+      "stops": [
+        {
+          "name": "東神奈川駅西口",
+          "latitude": 35.478885,
+          "longitude": 139.632546
+        },
+        {
+          "name": "神奈川公会堂入口",
+          "latitude": 35.480782,
+          "longitude": 139.631209
+        },
+        {
+          "name": "東白楽",
+          "latitude": 35.483607,
+          "longitude": 139.628674
+        },
+        {
+          "name": "西神奈川２丁目",
+          "latitude": 35.484629,
+          "longitude": 139.627672
+        },
+        {
+          "name": "六角橋",
+          "latitude": 35.485953,
+          "longitude": 139.626387
+        },
+        {
+          "name": "神奈川大学入口",
+          "latitude": 35.486952,
+          "longitude": 139.622669
+        },
+        {
+          "name": "六角橋西町",
+          "latitude": 35.486734,
+          "longitude": 139.619272
+        },
+        {
+          "name": "神大寺",
+          "latitude": 35.486797,
+          "longitude": 139.615395
+        },
+        {
+          "name": "神奈川土木事務所前",
+          "latitude": 35.48747,
+          "longitude": 139.611369
+        },
+        {
+          "name": "日枝橋",
+          "latitude": 35.487676,
+          "longitude": 139.610512
+        },
+        {
+          "name": "片倉町",
+          "latitude": 35.489783,
+          "longitude": 139.607807
+        },
+        {
+          "name": "片倉町駅前",
+          "latitude": 35.490328,
+          "longitude": 139.607155
+        },
+        {
+          "name": "下耕地",
+          "latitude": 35.492097,
+          "longitude": 139.607226
+        },
+        {
+          "name": "片倉下町",
+          "latitude": 35.494395,
+          "longitude": 139.60729
+        },
+        {
+          "name": "ケアプラザ入口",
+          "latitude": 35.495003,
+          "longitude": 139.604956
+        },
+        {
+          "name": "菅田町入口",
+          "latitude": 35.495144,
+          "longitude": 139.602713
+        },
+        {
+          "name": "八反橋",
+          "latitude": 35.493933,
+          "longitude": 139.601131
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "updated": "2026-10-22 20:58:42",
+  "count": 5,
+  "buses": [
+    {
+      "id": "1907",
+      "latitude": 35.507712999999995,
+      "longitude": 139.55936,
+      "route": "39系統",
+      "destination": "小机駅前経由 横浜駅西口行",
+      "courseId": "0001600664",
+      "direction": "yokohama"
+    },
+    {
+      "id": "1867",
+      "latitude": 35.471883,
+      "longitude": 139.62739499999998,
+      "route": "39系統",
+      "destination": "小机駅前経由 横浜駅西口行",
+      "courseId": "0001600664",
+      "direction": "yokohama"
+    },
+    {
+      "id": "2724",
+      "latitude": 35.467955,
+      "longitude": 139.6216785,
+      "route": "39系統",
+      "destination": "小机駅前経由 緑車庫前行",
+      "courseId": "0001600593",
+      "direction": "up"
+    },
+    {
+      "id": "1306",
+      "latitude": 35.5065795,
+      "longitude": 139.60164650000002,
+      "route": "39系統",
+      "destination": "小机駅前経由 緑車庫前行",
+      "courseId": "0001600593",
+      "direction": "up"
+    },
+    {
+      "id": "1906",
+      "latitude": 35.5075315,
+      "longitude": 139.558999,
+      "route": "39系統",
+      "destination": "小机駅前経由 緑車庫前行",
+      "courseId": "0001600593",
+      "direction": "up"
+    }
+  ]
+}
