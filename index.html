@@ -245,78 +245,142 @@ const displayTop={
 
 };
 
+/* ---------------------------------------
+   バス停ごとの時刻表リンク
+---------------------------------------- */
+const stationLinks = {
+  "八反橋": "00090872",
+  "菅田町入口": "00090551",
+  "ケアプラザ入口": "00090334",
+  "片倉下町": "00090178",
+  "下耕地": "00090470",
+  "片倉町駅前": "00090226",
+  "片倉町": "00090177",
+  "日枝橋": "00090920",
+  "神奈川土木事務所前": "00090182",
+  "神大寺": "00090219",
+  "六角橋西町": "00091270",
+  "神奈川大学入口": "00090235",
+  "六角橋": "00091267",
+  "西神奈川２丁目": "00090812",
+  "東白楽": "00090927",
+  "神奈川公会堂入口" :"00090183",
+  "東神奈川駅西口" :"00090928",
+  "二ツ谷町" :"00090975",
+  "反町" :"00090609",
+  "青木橋" :"00090006",
+  "鶴屋町２丁目" :"00090670",
+  "鶴屋町３丁目↓" :"00090669",
+  "横浜駅西口" :"00091229"
+};
+/* ---------------------------------------
+   バス停名にリンクを設定
+---------------------------------------- */
+function createStationLink(stationName) {
+
+  const link = document.createElement("a");
+
+  const busstopId = stationLinks[stationName];
+
+  if (!busstopId) {
+    link.textContent = stationName;
+    return link;
+  }
+
+  link.href =
+    "https://navi.hamabus.city.yokohama.lg.jp/koutuu/pc/diagram/BusCourseSearch?busstopId="
+    + busstopId;
+
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = stationName;
+
+  return link;
+}
+ 
+let routeStopsData={};
+const busElements={};
+  
 for(const name of stationNames){
   const s=document.createElement("div");
-  s.className="station"; s.id="station-"+name; s.style.top=displayTop[name]+"px";
+  s.className="station"; s.style.top=displayTop[name]+"px";
   document.body.appendChild(s);
 
   const n=document.createElement("div");
   n.className="station-name"; n.style.top=displayTop[name]+"px";
-  n.textContent=name;
+  // バス停名をリンクにして表示（ID未登録の停留所は通常の文字で表示）
+  n.appendChild(createStationLink(name));
   document.body.appendChild(n);
 }
 
-let routeStopsData={};
-const busElements={};
-
 // バスの通常位置と、重なり表示用の情報
 const busPositionData={};
-// GPSの前回位置を保存し、移動速度の推定に使用
-const busGpsHistory={};
-let timetableData=null;
-let selectedBusForDetail=null;
-let timetableDayType=(new Date().getDay()===6)?"saturday":(new Date().getDay()===0)?"holiday":"weekday";
-let busUpdateTimer=null;
-let busUpdateRunning=false;
-let routeStopsRetryRunning=false;
 const busClusterElements={};
 const expandedBusGroups=new Set();
+  // 非表示にする境界の停留所
+const hideStop = {
+  name: "山王森公園前",
+  latitude: 35.497617,
+  longitude: 139.607398
+};
+
+// GPS間の距離をメートルで計算
+function getDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const rad = Math.PI / 180;
+
+  const dLat = (lat2 - lat1) * rad;
+  const dLon = (lon2 - lon1) * rad;
+
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * rad) *
+    Math.cos(lat2 * rad) *
+    Math.sin(dLon / 2) ** 2;
+
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// バスが境界の停留所に到達したか判定
+function isAtHideStop(bus) {
+  const distance = getDistance(
+    Number(bus.latitude),
+    Number(bus.longitude),
+    hideStop.latitude,
+    hideStop.longitude
+  );
+
+  return distance <= 40;
+}
+
 /* ---------------------------------------
 route_stops.json
 ---------------------------------------- */
-async function loadRouteStops() {
-    try {
-        const url = new URL("route_stops.json", location.href);
-        url.searchParams.set("_", Date.now());
-
-        console.log("停留所データ取得先:", url.href);
-
-        const response = await fetch(url.href, {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                "route_stops.json の読み込み失敗: HTTP " + response.status
-            );
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data.routes)) {
-            throw new Error("route_stops.json の形式が正しくありません");
-        }
-
-        routeStopsData = {};
-
-        for (const route of data.routes) {
-            routeStopsData[String(route.courseId)] = route;
-        }
-
-        document.getElementById("routeStatus").textContent =
-            "路線の停留所情報を読み込みました。";
-
-        console.log("停留所データ取得成功:", data.routes.length);
-
-    } catch (error) {
-        console.error("停留所データ取得エラー:", error);
-
-        document.getElementById("routeStatus").textContent =
-            "停留所データの取得に失敗しました: " + error.message;
-
-        throw error;
-    }
+async function loadRouteStops(){
+const response=await fetch(
+  "route_stops.json?"+Date.now(),
+  {cache:"no-store"}
+);
+if(!response.ok){
+throw new Error("route_stops.json を読み込めません");
 }
+
+const data=await response.json();
+
+if(!Array.isArray(data.routes)){
+throw new Error("route_stops.json の形式が正しくありません");
+}
+
+routeStopsData={};
+
+for(const route of data.routes){
+routeStopsData[String(route.courseId)]=route;
+}
+
+document.getElementById("routeStatus").textContent=
+"路線の停留所情報を読み込みました。";
+}
+
 
 /* ---------------------------------------
 GPS距離計算
